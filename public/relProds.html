@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Related Products</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="relProds.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <button class="add-item">Add item +</button>
+    <select class="type-filter">
+      <option>All</option>
+      <option>Same Price</option>
+      <option>Same Buy Price</option>
+      <option>Universal</option>
+    </select>
+    <div class="search-cont">
+      <input type="text" placeholder="Search" class="search">
+      <i class="fa fa-times" style="display: none;"></i>
+    </div>
+  </header>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th class="main-item-th">Main Item</th>
+          <th class="related-item-th">Related Items</th>
+          <th class="type-th">Type</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+  </div>
+  <div id="mainItemModal" class="modal">
+    <div class="modal-content">
+      <input type="text" id="mainItemSearch" class="modal-search"
+      placeholder="Search items..." spellcheck="false">
+      <ul id="mainItemList" class="modal-list"></ul>
+      <button id="closeMainItemModal" class="modal-close">Close</button>
+    </div>
+  </div>
+  <script src="general.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="index.js"></script>
+  <script src="relProds.js"></script>
+</body>
+</html>

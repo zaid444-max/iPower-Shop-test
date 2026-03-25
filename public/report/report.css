@@ -1,0 +1,594 @@
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0;
+}
+
+:root {
+  --primary-color: #6366f1;
+  --secondary-color: #8b5cf6;
+  --accent-color: #06b6d4;
+  --success-color: #10b981;
+  --warning-color: #f59e0b;
+  --error-color: #ef4444;
+  --info-color: #3b82f6;
+  --background: #0f172a;
+  --surface-color: #1e293b;
+  --surface-hover: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #334155;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.4);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --gradient-surface: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--background);
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+.page-container {
+  min-height: 100vh;
+  padding: 0.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+}
+
+/* Totals Section */
+.totals-section {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.5rem;
+  scroll-behavior: smooth;
+}
+
+.total-card {
+  background: var(--gradient-surface);
+  border-radius: 16px;
+  padding: 1.2rem;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+  position: relative;
+  user-select: none;
+  min-width: 250px;
+}
+
+.total-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.icon-text-div {
+  display: flex;
+  gap: 12px;
+}
+
+.total-card.paid {
+  border-left: 4px solid var(--success-color);
+}
+
+.cash-loan-cont {
+  font-size: 11px;
+  opacity: 0.9;
+  white-space: nowrap;
+  display: flex;
+  gap: 4px;
+}
+
+.cash-loan-cont .cash, .xer {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+.xer {
+  font-size: 12px;
+  position: absolute;
+  right: 8px;
+  top: 5px;
+}
+
+.cash-loan-cont .loan {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.cash-loan-cont .cash:hover,
+.cash-loan-cont .loan:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cash-loan-cont.dots .cash {
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.total-card.canceled {
+  border-left: 4px solid var(--error-color);
+}
+
+.total-card.loan {
+  border-left: 4px solid var(--primary-color);
+}
+
+#loanPaid, #POSJard, #loss-expense, #myLoanAdd {
+  color: rgb(206, 55, 50);
+  background: rgba(206, 53, 50, 0.1);
+  border: 1px solid rgba(206, 53, 50, 0.3);
+}
+#loanLent,#profit{
+  color: var(--success-color);
+  background: rgba(50, 206, 105, 0.1);
+  border: 1px solid rgba(72, 204, 140, 0.3);
+}
+
+#kept, #drawer {
+  color: rgba(255, 255, 255);
+  background: rgba(50, 125, 206, 0.1);
+  border: 1px solid rgba(50, 125, 206, 0.3);
+  cursor: pointer;
+}
+#drawer {
+  background: rgba(166, 13, 103, 0.1);
+  border: 1px solid rgba(221, 59, 154, 0.3);
+}
+
+.kept-cont {
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(1px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.content-cont {
+  background-color: #232b36b6;
+  padding: 40px 40px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 300px;
+  height: 100px;
+}
+.save-btn-cont{
+  height: 30px;
+}
+.save-btn-cont > *{
+  height: 100%;
+  border: none;
+  outline: none;
+  border-radius: 3px;
+}
+.save-btn-cont input{
+  padding-left: 7px;
+  background-color: #96b2f4;
+}
+.save-btn-cont .save-btn{
+  width: 60px;
+  background-color: #032d91;
+  color: white;
+  cursor: pointer;
+  transition: all 0.05s;
+}
+.save-btn-cont .save-btn:hover {
+  background-color: #96b2f4;
+  color: rgb(0, 0, 0);
+}
+.save-btn-cont .save-btn:active{
+  background-color: #032d91;
+}
+
+.fa-truck {
+  font-size: unset;
+  width: unset;
+}
+
+.total-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.total-card.paid .total-icon {
+  background: rgba(52, 99, 105, 1);
+  color: white;
+}
+.total-card.canceled .total-icon {
+  background: #894141;
+  color: white;
+}
+.total-card.loan .total-icon {
+  background: #7677e193;
+  color: white;
+}
+.total-card.my-loan .total-icon {
+  background: rgba(132, 39, 39, 0.671);
+  color: rgb(255, 255, 255);
+}
+.total-card.stock .total-icon {
+  background: #113ca2cf;
+  color: white;
+}
+.total-card.expense .total-icon {
+  background: rgba(160, 154, 83, 0.4);
+  color: white;
+}
+.total-card.store .total-icon {
+  background: #371066;
+}
+.total-card.safe .total-icon {
+  background: #07586f;
+}
+.total-card.final .total-icon {
+  background: #dce8eb;
+  color: #0d3695;
+}
+
+.total-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.total-label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.total-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Main Content */
+.main-content {
+  background: var(--surface-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+.reports-container {
+  padding: 1rem;
+}
+
+/* Filter Bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  padding: 1rem;
+  background: var(--background);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.search-inp{
+  background-color: var(--background);
+  border: none;
+  padding-left: 30px !important;
+}
+.sear-emoj {
+  position: absolute;
+  left: 4px;
+  font-size: 1rem;
+}
+
+#dateRange{
+  width: 195px;
+}
+
+.filter-group label {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.filter-group select,
+.filter-group input {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  min-width: 120px;
+  transition: all 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.refresh-btn {
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.refresh-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.refresh-btn:active {
+  background: #5723c5;
+}
+
+/* Activity Timeline */
+.activity-timeline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  max-height: 64vh;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.log-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--gradient-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.log-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.log-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  background: var(--primary-color);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.log-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.title-cont {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  gap: 1rem;
+}
+
+.log-title {
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: bold;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.amount {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--success-color);
+  padding: 0.25rem 0.75rem;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.log-message {
+  color: rgb(177, 175, 175);
+  margin-bottom: 0.75rem;
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+.log-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.log-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.time-badge {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--background);
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Type-specific styling */
+.log-card.sale::before { background: var(--success-color); }
+.log-card.sale .log-icon { background: linear-gradient(135deg, var(--success-color), #059669); }
+
+.log-card.loan::before { background: var(--warning-color); }
+.log-card.loan .log-icon { background: linear-gradient(135deg, var(--warning-color), #d97706); }
+
+.log-card.stock::before { background: var(--info-color); }
+.log-card.stock .log-icon { background: linear-gradient(135deg, var(--info-color), #2563eb); }
+
+.log-card.remove::before { background: var(--error-color); }
+.log-card.remove .log-icon { background: linear-gradient(135deg, var(--error-color), #dc2626); }
+
+.log-card.edit::before { background: var(--secondary-color); }
+.log-card.edit .log-icon { background: linear-gradient(135deg, var(--secondary-color), #7c3aed); }
+
+/* Scrollbar */
+.activity-timeline::-webkit-scrollbar { width: 6px; }
+.activity-timeline::-webkit-scrollbar-track { background: transparent; }
+.activity-timeline::-webkit-scrollbar-thumb { 
+  background: var(--border-color); 
+  border-radius: 3px; 
+}
+.activity-timeline::-webkit-scrollbar-thumb:hover { 
+  background: var(--text-muted); 
+}
+
+/* Horizontal scrollbar styling for totals section */
+.totals-section::-webkit-scrollbar {
+  height: 6px;
+}
+
+.totals-section::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.totals-section::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 3px;
+}
+
+.totals-section::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-container { padding: 1rem; }
+  
+  .totals-section {
+    gap: 0.75rem;
+  }
+
+  .total-card {
+    padding: 0.7rem;
+  }
+
+  .reports-container{
+    padding: 0.5rem;
+  }
+  
+  .activity-timeline {
+    grid-template-columns: 1fr;
+    max-height: 50vh;
+  }
+  
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .filter-group {
+    max-width: 280px;
+  }
+  
+  .log-card {
+    padding: 1.25rem;
+  }
+  
+  .title-cont {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .log-meta {
+    align-items: flex-start;
+    margin-top: 0.5rem;
+  }
+  .log-icon { width: 40px; height: 40px; font-size: 20px; }
+  .total-icon { width: 40px; height: 40px; font-size: 20px; }
+  .total-card {
+    min-width: 200px;
+  }
+  .total-value { font-size: 1.25rem; }
+}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../index.css">
+    <link rel="stylesheet" href="report.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <title>Report</title>
+  </head>
+  <body>
+    <div class="page-container">
+      <!-- Totals Section -->
+      <div class="totals-section">
+        <div class="total-card paid">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Invoice Paid/Submitted</span>
+              <span class="total-value" id="paidTotal">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+             <span class="cash" id="paidCash"></span>
+             <span class="loan" id="paidLoan"></span>
+          </div>
+        </div>
+
+        <div class="total-card canceled">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Invoice Canceled</span>
+              <span class="total-value" id="canceledTotal">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+             <span class="cash" id="cancCash"></span>
+             <span class="loan" id="cancLoan"></span>
+          </div>
+        </div>
+
+        <div class="total-card loan">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Loans</span>
+              <span class="total-value" id="loanTotal">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+            <span class="loan" id="loanLent"></span>
+             <span class="cash" id="loanPaid"></span>
+          </div>
+        </div>
+
+        <div class="total-card my-loan">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">My_Loan</span>
+              <span class="total-value" id="myLoanTot">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+            <span class="loan" id="myLoanAdd"></span>
+             <span class="cash" id="myLoanRem"></span>
+          </div>
+        </div>
+
+        <div class="total-card expense">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Expenses</span>
+              <span class="total-value" id="expenseDiff">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+             <span class="cash" id="loss-expense"></span>
+             <span class="loan" id="profit"></span>
+          </div>
+        </div>
+
+        <div class="total-card stock">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Stock</span>
+              <span class="total-value" id="addedStockTotal">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+            <span class="loan" id="onWayStock"></span>
+            <span class="cash" id="addedStock"></span>
+          </div>
+        </div>
+
+        <div class="total-card Jard">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              🏷️
+            </div>
+            <div class="total-info">
+              <span class="total-label">Jard</span>
+              <span class="total-value" id="jardDiffTotal">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+            <span class="loan" id="POSJard"></span>
+             <span class="cash" id="StockJard"></span>
+          </div>
+        </div>
+
+        <div class="total-card store">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-cubes"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">iPower Store</span>
+              <span class="total-value" id="storeDiffTot">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+             <span class="cash" id="tot-buy-pr"></span>
+             <span class="loan" id="real-tot-buy-pr"></span>
+          </div>
+        </div>
+
+        <div class="total-card safe">
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-vault"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Safe</span>
+              <span class="total-value" id="safeTot">0</span>
+            </div>
+          </div>
+            <div class="cash-loan-cont">
+              <span class="cash" id="kept"></span>
+              <span class="loan" id="drawer"></span>
+            </div>
+        </div>
+
+        <div class="total-card final">
+          <div class="xer" id="xer"></div>
+          <div class="icon-text-div">
+            <div class="total-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <div class="total-info">
+              <span class="total-label">Final</span>
+              <span class="total-value" id="final">0</span>
+            </div>
+          </div>
+          <div class="cash-loan-cont">
+             <span class="cash" id="loanFinal"></span>
+             <span class="loan" id="storeFinal"></span>
+             <span class="loan" id="onwayFinal"></span>
+          </div>
+        </div>
+
+      </div>
+
+      <main class="main-content">
+        <div class="reports-container">
+          <div class="filter-bar">
+            <div class="filter-group">
+              <label>Filter by type:</label>
+              <select id="repoType"></select>
+            </div>
+            <div class="filter-group">
+              <input type="search" placeholder="Search here" class="search-inp">
+              <div class="sear-emoj">🔍</div>
+            </div>
+            <div class="filter-group">
+              <label>Date range:</label>
+              <input id="dateRange" placeholder="Today">
+            </div>
+            <button class="refresh-btn">
+              <i class="fas fa-sync-alt"></i>
+              Refresh
+            </button>
+          </div>
+
+          <!-- Reports List -->
+          <div class="reports-section">
+            <div id="logContainer" class="activity-timeline">
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="../general.js"></script>
+    <script src="../index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="report.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  </body>
+</html>
